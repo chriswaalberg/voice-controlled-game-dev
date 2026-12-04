@@ -26,7 +26,8 @@ No code, no keyboard. Just ideas, out loud, in any language.
 
 - A **Mac** with [Claude Desktop](https://claude.ai/download) (the one you talk to)
 - A **second laptop** with a browser (any computer, nothing to install)
-- A **presentation clicker** and the free speech-to-text app [Handy](https://handy.computer)
+- A **presentation clicker**, the free speech-to-text app [Handy](https://handy.computer) and the free
+  [Hammerspoon](https://www.hammerspoon.org), which turns the clicker into a talk button
 - Accounts at **Gemini**, **Meshy** and **ElevenLabs** for the pictures, 3D models and sounds (paid, per use)
 
 ## Install
