@@ -25,4 +25,4 @@ Check this Mac any time: `~/.claude/skills/voice-controlled-game-dev/check_setup
 
 ## Sharing it on
 Share this folder (or its git repo) as is. Never share `~/.config/voice-controlled-game-dev/.env` (your keys) and
-never put a key in this folder. Your games stay in `~/Documents/Coding/VoiceGames/`.
+never put a key in this folder. Your games stay in `~/Documents/Coding/VoiceControlledGameDev/`.

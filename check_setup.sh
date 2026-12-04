@@ -4,7 +4,7 @@
 #   ~/.claude/skills/voice-controlled-game-dev/check_setup.sh
 skill="$(cd "$(dirname "$0")" && pwd)"
 env_file="$HOME/.config/voice-controlled-game-dev/.env"
-games="$HOME/Documents/Coding/VoiceGames"
+games="$HOME/Documents/Coding/VoiceControlledGameDev"
 missing=0
 
 ok()   { printf '  OK       %s\n' "$1"; }

@@ -1,11 +1,11 @@
 #!/bin/bash
-# Make a new voice controlled game from the template: ~/Documents/Coding/VoiceGames/<name>, own git repo, packages installed.
+# Make a new voice controlled game from the template: ~/Documents/Coding/VoiceControlledGameDev/<name>, own git repo, packages installed.
 #   ~/.claude/skills/voice-controlled-game-dev/new_game.sh space-pirates
 set -euo pipefail
 naam="${1:?usage: new_game.sh <name> (lowercase, dashes)}"
 [[ "$naam" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "Name must be lowercase letters, digits and dashes: $naam" >&2; exit 1; }
 skill="$(cd "$(dirname "$0")" && pwd)"
-doel="$HOME/Documents/Coding/VoiceGames/$naam"
+doel="$HOME/Documents/Coding/VoiceControlledGameDev/$naam"
 [ -e "$doel" ] && { echo "Already exists: $doel" >&2; exit 1; }
 mkdir -p "$(dirname "$doel")"
 rsync -a --exclude node_modules --exclude .DS_Store "$skill/template/" "$doel/"

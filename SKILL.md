@@ -8,7 +8,7 @@ description: Voice controlled game development - build 3D games (Three.js, Meshy
 A parent and child (or anyone) build 3D games by talking to Claude (Dutch speech-to-text via Handy, a presentation
 clicker as microphone button). Two Macs: on this one Claude Desktop shows the conversation and the **workshop**
 (choice sheets, new models, progress); the **second Mac** only shows the game, full screen, and updates live while
-Claude builds. Every game is its own folder and git repo in `~/Documents/Coding/VoiceGames/<name>`, with its own copy
+Claude builds. Every game is its own folder and git repo in `~/Documents/Coding/VoiceControlledGameDev/<name>`, with its own copy
 of the workshop tooling (Gemini + Meshy model pipeline, ElevenLabs sounds, workshop side panel) and its own `CLAUDE.md`
 and game memory (`GAME.md`; older games: `SPEL.md`). Opening a session in a game folder loads everything needed.
 
@@ -40,12 +40,12 @@ Do this before a first new game too, if `~/.config/voice-controlled-game-dev/.en
 
 ## Which games are there?
 ```bash
-for d in ~/Documents/Coding/VoiceGames/*/; do echo "== $(basename "$d")"; head -3 "$d/GAME.md" 2>/dev/null || head -3 "$d/SPEL.md"; done
+for d in ~/Documents/Coding/VoiceControlledGameDev/*/; do echo "== $(basename "$d")"; head -3 "$d/GAME.md" 2>/dev/null || head -3 "$d/SPEL.md"; done
 ```
 Show them as a short numbered list (name + one line about what the game is).
 
 ## Continue with a game
-1. Find the folder (`~/Documents/Coding/VoiceGames/<name>`); match loosely ("de karts" → `kart-racing`).
+1. Find the folder (`~/Documents/Coding/VoiceControlledGameDev/<name>`); match loosely ("de karts" → `kart-racing`).
 2. Stop whatever is running on port 5173 first if it is a different game's dev server
    (`lsof -ti tcp:5173` shows the pid; check its cwd with `lsof -a -p <pid> -d cwd` before stopping it).
 3. The game must be worked on in a session whose working folder is the game folder (so its `CLAUDE.md` loads).
