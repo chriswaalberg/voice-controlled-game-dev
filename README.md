@@ -1,11 +1,8 @@
 # Voice controlled game development
 
 Build real 3D games just by talking to Claude. You press a clicker, say what you want ("a dragon that breathes fire"),
-and Claude builds it. The game runs live on a second Mac next to you and changes while you watch. New characters
-become real 3D models (Gemini draws three designs, you pick one, Meshy turns it into a model with animations);
-sound effects come from ElevenLabs.
-
-Made for a parent and child to do together, in Dutch. Claude speaks Dutch to you; the games themselves are in English.
+and Claude builds it. The game runs live on a second laptop next to you (preferably connected to a large screen) and changes while you watch. New characters
+become real 3D models (Gemini draws three designs, you pick one, Meshy turns it into a model with animations); sound effects come from ElevenLabs.
 
 ## Install (once per Mac)
 
