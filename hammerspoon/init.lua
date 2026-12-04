@@ -3,7 +3,7 @@
 --
 -- Installation: see the template's README.md (short: install Hammerspoon, grant Accessibility, put this line in
 -- ~/.hammerspoon/init.lua:
---   dofile(os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/init.lua")
+--   dofile("<skill folder>/hammerspoon/init.lua")   (the first time setup writes it with the real path)
 -- and "Reload Config").
 --
 -- How it works (measured: the clicker sends PageDown and PageUp):
@@ -20,7 +20,8 @@ local HANDY_KEY    = "space"
 local BUTTON_TALK  = "pagedown"
 local BUTTON_STOP  = "pageup"
 local GAME         = "http://localhost:5173"
-local HANDY_SCRIPT = os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/handy_mode.py"
+local HERE         = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"  -- this file's folder, wherever the skill lives
+local HANDY_SCRIPT = HERE .. "handy_mode.py"
 
 local voice = {}
 local listening = false

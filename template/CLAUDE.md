@@ -2,7 +2,7 @@
 
 A parent and child build a 3D game together just by talking to you.
 Their wishes arrive through speech-to-text (Handy) **in their own language**, so they can be messy, short or half misheard.
-Their language is the code in `~/.config/voice-controlled-game-dev/language` (if missing: the language they speak). The example phrases
+Their language is `language` in `~/.config/voice-controlled-game-dev/settings.json` (if missing: the language they speak). The example phrases
 in this file are in English: always say them in the makers' language.
 Guess what they mean and build it.
 You run in Claude Desktop. The game runs live on a second laptop (`http://<ip>:5173/game`, shown at the bottom of
@@ -107,9 +107,9 @@ Same rhythm: "Pick one!", stop.
 - Note costs and sources of paid calls and outside material in `CREDITS.md`.
 
 ## Where this setup comes from
-This project was made from the template in the `voice-controlled-game-dev` skill (`~/.claude/skills/voice-controlled-game-dev/template/`).
+This project was made from the template in the `voice-controlled-game-dev` skill (`<skill folder>/template/`).
 When you improve the workshop tooling here (`scripts/`, `src/workshop.js`, `src/models.js`, `src/base.js`,
 `src/input.js`, `src/status.js`, `index.html`, `vite.config.js`, `.claude/settings.json`, this `CLAUDE.md`),
 the template should get the same improvement. Never copy it back on your own: mention it in one sentence when the
-grown-up is at the keyboard (not during play) and copy it to `~/.claude/skills/voice-controlled-game-dev/template/` only after a clear yes.
+grown-up is at the keyboard (not during play) and copy it to `<skill folder>/template/` only after a clear yes.
 Game-specific files (`src/main.js` and the game's own files, `GAME.md`, `style.txt`, `assets/`, `public/`) never go back.

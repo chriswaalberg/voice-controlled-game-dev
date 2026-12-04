@@ -1,10 +1,11 @@
 #!/bin/bash
 # Checks this Mac for everything voice controlled game development needs. Changes nothing.
 # Keys: only says whether each one is filled in, never shows a value.
-#   ~/.claude/skills/voice-controlled-game-dev/check_setup.sh
+#   <skill folder>/check_setup.sh
 skill="$(cd "$(dirname "$0")" && pwd)"
 env_file="$HOME/.config/voice-controlled-game-dev/.env"
-games="$HOME/Documents/Coding/VoiceControlledGameDev"
+source "$skill/lib/settings.sh"
+games="$(setting gamesFolder)"
 missing=0
 
 ok()   { printf '  OK       %s\n' "$1"; }
@@ -23,11 +24,14 @@ else miss "Node" "brew install node"; fi
 command -v git >/dev/null && ok "git" || miss "git" "xcode-select --install"
 [ -d /Applications/Handy.app ] && ok "Handy (speech to text)" || miss "Handy (speech to text)" "https://handy.computer, then README step 2"
 [ -d /Applications/Hammerspoon.app ] && ok "Hammerspoon (clicker)" || miss "Hammerspoon (clicker)" "brew install --cask hammerspoon, then README step 1"
-if grep -qs "skills/voice-controlled-game-dev/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua"; then ok "Hammerspoon config line"
-else miss "Hammerspoon config line" "add the dofile line from README step 1 to ~/.hammerspoon/init.lua"; fi
+if grep -qsF "${skill#"$HOME"}/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua"; then ok "Hammerspoon config line"
+else miss "Hammerspoon config line" "add dofile(\"$skill/hammerspoon/init.lua\") to ~/.hammerspoon/init.lua"; fi
 
-lang_file="$HOME/.config/voice-controlled-game-dev/language"
-if [ -s "$lang_file" ]; then ok "Language: $(head -1 "$lang_file")"; else miss "Language" "put a code like en, de or fr in $lang_file"; fi
+echo "Settings (in $SETTINGS_FILE):"
+lang="$(setting language)"
+[ -n "$lang" ] && ok "Language: $lang" || miss "Language" "\"language\": a code like en, de or fr"
+[ -n "$games" ] && ok "Games folder: $games" || miss "Games folder" "\"gamesFolder\": where your games go"
+
 
 echo "API keys (in $env_file):"
 for k in GEMINI_API_KEY MESHY_API_KEY ELEVENLABS_API_KEY; do
@@ -35,10 +39,10 @@ for k in GEMINI_API_KEY MESHY_API_KEY ELEVENLABS_API_KEY; do
 done
 
 echo "Games:"
-if [ -d "$games" ]; then
+if [ -n "$games" ] && [ -d "$games" ]; then
   n=$(find "$games" -mindepth 2 -maxdepth 2 -name CLAUDE.md | wc -l | tr -d ' ')
   ok "$games ($n games)"
-else echo "  (none yet: the first new game makes $games)"; fi
+else echo "  (none yet: the first new game makes the folder)"; fi
 
 echo "Can't check from here: a presentation clicker, the second laptop with a browser, both on the same Wi-Fi (README step 3)."
 echo "Full guide: $skill/template/README.md"

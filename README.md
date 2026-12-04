@@ -20,12 +20,12 @@ The game runs on a second laptop next to you and changes while you watch. Works 
 
 ## Install
 
-1. Put this folder in your Claude skills:
+1. Put this folder in your Claude skills folder, for example:
    ```bash
    git clone https://github.com/chriswaalberg/voice-controlled-game-dev.git ~/.claude/skills/voice-controlled-game-dev
    ```
 2. In Claude Desktop, open the **Code** tab and say **"first time setup"**.
-   Claude asks your language, checks what is missing and walks you through it, one step at a time.
+   Claude asks your language and where your games should go, checks what is missing and walks you through it, one step at a time.
 3. Say **"new game"** and tell Claude what you want to make.
 
 Want to look ahead? The full guide is in [template/README.md](template/README.md).
@@ -34,7 +34,7 @@ Want to look ahead? The full guide is in [template/README.md](template/README.md
 
 - **Your keys stay on your Mac**, in `~/.config/voice-controlled-game-dev/.env`. Claude never reads them,
   and they never end up in a game or in git.
-- **Every game is its own folder** in `~/Documents/Coding/VoiceControlledGameDev/`, with its own history:
+- **Every game is its own folder**, in a place you choose, with its own history:
   say "undo" and the last wish is gone.
 - **Costs** of every paid call are noted in the game's `CREDITS.md`.
 

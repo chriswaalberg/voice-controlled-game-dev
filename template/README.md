@@ -17,7 +17,7 @@ through the rest, one step at a time.
   (`brew install node`).
 - A presentation clicker (any one that sends PageDown/PageUp) and the free app Handy (https://handy.computer).
 - Optional: a gamepad for the second laptop.
-- Paid accounts for the AI services (step 0). Check `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`
+- Paid accounts for the AI services (step 0). Run `check_setup.sh` in the skill folder
   to see what is still missing.
 
 ## 0. API keys (once)
@@ -46,9 +46,9 @@ brew install --cask hammerspoon
 ```
 
 - Open Hammerspoon and give it **Accessibility** rights (System Settings → Privacy & Security → Accessibility).
-- Menu bar icon → **Open Config**, put this line in `~/.hammerspoon/init.lua`:
+- Menu bar icon → **Open Config**, put this line in `~/.hammerspoon/init.lua` (during setup Claude does this for you, with the real path):
   ```lua
-  dofile(os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/init.lua")
+  dofile("<skill folder>/hammerspoon/init.lua")
   ```
 - Menu bar icon → **Reload Config**. You'll see "🎮 Game dev mode on".
 
@@ -71,7 +71,7 @@ In normal mode (💬) PageDown/PageUp simply do what they always do.
 
 - **Transcribe** shortcut: **Option + Space** (Hammerspoon can't press `fn`).
 - **Auto Submit**: on, with **Enter**.
-- **Language**: set by the 🎮 switch, from `~/.config/voice-controlled-game-dev/language` (a code like `en`, `de` or `fr`).
+- **Language**: set by the 🎮 switch, from `language` in `~/.config/voice-controlled-game-dev/settings.json` (a code like `en`, `de` or `fr`).
 - You don't have to do this by hand: the 🎮/💬 switch changes Handy (Handy restarts briefly).
   Your own settings are saved when switching to 🎮 and restored with 💬.
 
