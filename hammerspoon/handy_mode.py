@@ -11,18 +11,22 @@ NORMAL = os.path.join(DIR, 'voicegame_normal.json')  # your own settings, saved 
 # The makers' language (a code like en, de, fr) is "language" in ~/.config/voice-controlled-game-dev/settings.json; missing = auto.
 SETTINGS = os.path.expanduser('~/.config/voice-controlled-game-dev/settings.json')
 LANG = json.load(open(SETTINGS)).get('language', '') if os.path.exists(SETTINGS) else ''
-GAME = {'auto_submit': True, 'auto_submit_key': 'enter', 'selected_language': LANG or 'auto', 'shortcut': 'option_left+space'}
-DEFAULT_NORMAL = {'auto_submit': False, 'auto_submit_key': 'enter', 'selected_language': 'auto', 'shortcut': 'fn'}
+# start_hidden: Handy restarts on every mode switch; its window must not pop up over Claude.
+GAME = {'auto_submit': True, 'auto_submit_key': 'enter', 'selected_language': LANG or 'auto', 'start_hidden': True,
+        'shortcut': 'option_left+space'}
+DEFAULT_NORMAL = {'auto_submit': False, 'auto_submit_key': 'enter', 'selected_language': 'auto', 'start_hidden': False,
+                  'shortcut': 'fn'}
+KEYS = ('auto_submit', 'auto_submit_key', 'selected_language', 'start_hidden')
 
 
 def read(s):
-    return {**{k: s[k] for k in ('auto_submit', 'auto_submit_key', 'selected_language')},
+    return {**{k: s.get(k, DEFAULT_NORMAL[k]) for k in KEYS},
             'shortcut': s['bindings']['transcribe']['current_binding']}
 
 
 def write(s, w):
-    for k in ('auto_submit', 'auto_submit_key', 'selected_language'):
-        s[k] = w[k]
+    for k in KEYS:
+        s[k] = w.get(k, DEFAULT_NORMAL[k])  # older saved settings may lack a key
     s['bindings']['transcribe']['current_binding'] = w['shortcut']
 
 
@@ -32,7 +36,7 @@ if mode not in ('game', 'normal'):
 data = json.load(open(STORE))
 s = data['settings']
 if mode == 'game':
-    if read(s) != GAME:  # still in normal mode: save that first
+    if read(s)['shortcut'] != GAME['shortcut']:  # still in normal mode: save that first
         json.dump(read(s), open(NORMAL, 'w'), indent=2)
     write(s, GAME)
 else:
