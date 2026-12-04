@@ -13,7 +13,7 @@ Made for a parent and child to do together, in Dutch. Claude speaks Dutch to you
    ```
    ~/.claude/skills/voice-controlled-game-dev/
    ```
-   From git: `git clone <address> ~/.claude/skills/voice-controlled-game-dev`.
+   From git (private repo: ask for an invite first): `git clone https://github.com/chriswaalberg/voice-controlled-game-dev.git ~/.claude/skills/voice-controlled-game-dev`.
    From a zip: unpack it and move the folder there (Finder: Go → Go to Folder → `~/.claude/skills`).
 2. Open Claude Desktop, go to the **Code** tab, start a session in any folder and say: **"eerste keer instellen"**.
    Claude checks this Mac and walks you through the rest, one step at a time: the API keys (paid), Handy, the clicker,
