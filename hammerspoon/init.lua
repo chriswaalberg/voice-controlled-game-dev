@@ -121,7 +121,9 @@ local longTimer = nil
 -- Cancel Handy's recording with Esc (Handy's cancel key) while Finder is in front:
 -- that way Claude doesn't get the Esc and its work on the previous wish just carries on.
 discardRecording = function()
-  hs.application.launchOrFocus("Finder")
+  -- activate, not launchOrFocus: that "reopens" Finder, which opens a new window when none is open
+  local finder = hs.application.get("com.apple.finder")
+  if finder then finder:activate() else hs.application.launchOrFocus("Finder") end
   hs.timer.doAfter(0.15, function() hs.eventtap.keyStroke({}, "escape", 0) end)
   listening = false
   setStatus("away")
