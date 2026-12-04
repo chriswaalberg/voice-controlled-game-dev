@@ -55,10 +55,7 @@ local function findInput(element, depth, best)
   return best
 end
 
-local function claudeReadyForInput()
-  local app = hs.application.get(CLAUDE_APP)
-  if not app then hs.application.launchOrFocus(CLAUDE_APP); return end
-  app:activate(true)
+local function clickInput(app)
   local ax = hs.axuielement.applicationElement(app)
   ax:setAttributeValue("AXManualAccessibility", true) -- Electron: switch on the accessibility tree
   local window = ax:attributeValue("AXFocusedWindow") or ax:attributeValue("AXMainWindow")
@@ -73,6 +70,26 @@ local function claudeReadyForInput()
   end
 end
 
+-- Claude to the front, then click in its input field, then done(). The click waits until Claude really is in
+-- front: otherwise it can land on a window that is still on top (Handy's, after a restart) and the text goes there.
+local function claudeReadyForInput(done)
+  done = done or function() end
+  local handy = hs.application.get("Handy")
+  if handy then handy:hide() end -- Handy keeps listening while hidden; its window must not catch the click
+  local app = hs.application.get(CLAUDE_APP)
+  if not app then hs.application.launchOrFocus(CLAUDE_APP); return done() end
+  app:activate(true)
+  local tries = 0
+  local function check()
+    tries = tries + 1
+    local front = hs.application.frontmostApplication()
+    if front and front:pid() == app:pid() then clickInput(app); return done() end
+    if tries >= 30 then print("game dev: Claude did not come to the front"); return done() end
+    hs.timer.doAfter(0.05, check)
+  end
+  check()
+end
+
 -- Handy listens to the LEFT Option + Space (option_left+space): really press it, like a finger.
 local function handyButton()
   local option = hs.keycodes.map.alt -- 58 = left Option
@@ -84,14 +101,12 @@ end
 
 voice.talk = hs.hotkey.bind({}, BUTTON_TALK, function()
   if not listening then
-    claudeReadyForInput()
-    hs.timer.doAfter(0.15, handyButton)
+    claudeReadyForInput(function() hs.timer.doAfter(0.15, handyButton) end)
     listening = true
     notify("🎙️  Listening...", 60)
     setStatus("listening")
   else
-    claudeReadyForInput()
-    handyButton()
+    claudeReadyForInput(handyButton)
     listening = false
     notify("✨ Claude is building...", 2)
     setStatus("building")
@@ -117,11 +132,10 @@ local function freshStart()
   local wait = 0
   if listening then discardRecording(); wait = 0.5 end -- first the Esc to Handy, only then Claude to the front
   hs.timer.doAfter(wait, function()
-    claudeReadyForInput()
-    hs.timer.doAfter(0.4, function()
+    claudeReadyForInput(function() hs.timer.doAfter(0.4, function()
       hs.eventtap.keyStrokes("/clear")
       hs.timer.doAfter(0.3, function() hs.eventtap.keyStroke({}, "return", 0) end)
-    end)
+    end) end)
   end)
   notify("🧹 Fresh start", 2)
   setStatus("away")
@@ -160,7 +174,7 @@ local function handyMode(mode)
     local out, ok = hs.execute("/usr/bin/python3 '" .. HANDY_SCRIPT .. "' " .. mode)
     print("game dev: " .. (out or ""))
     if not ok then notify("⚠️ Adjusting Handy failed", 3) end
-    hs.application.launchOrFocus("Handy")
+    hs.execute("/usr/bin/open -g -j -a Handy") -- in the background and hidden: its window must not cover Claude
   end, 0.2)
 end
 
