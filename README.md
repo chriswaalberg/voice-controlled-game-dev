@@ -1,7 +1,18 @@
 # Voice controlled game development
 
-**Build real 3D games just by talking.** Press a clicker, say *"a dragon that breathes fire"*, and Claude builds it.
-The game runs on a second laptop next to you and changes while you watch. Works in any language.
+**Sculpt a 3D game with your voice.**
+
+A sculptor doesn't start with a plan. They grab a lump of clay, push it into a rough shape, step back,
+look, and keep shaping until it feels right.
+
+This works the same way. The clay is your game, and your voice does the shaping. Say *"a kart race on the
+Nürburgring"* and a rough track appears. Step back, look at the big screen, and shape on: *"steeper hills"*,
+*"more fans on the grandstands"*, *"my own kart"*. Three designs come up, you say *"the second one"*, and minutes
+later it stands on the grid as a real 3D model. Don't like a change? Say *"undo"* and the clay springs back.
+
+No code, no keyboard. Just ideas, out loud, in any language.
+
+![You talk to Claude on the laptop, the game grows on the big screen](docs/how-it-looks.png)
 
 ## How it works
 
