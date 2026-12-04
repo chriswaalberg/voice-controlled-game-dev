@@ -1,27 +1,43 @@
 # Voice controlled game development
 
-Build real 3D games just by talking to Claude. You press a clicker, say what you want ("a dragon that breathes fire"),
-and Claude builds it. The game runs live on a second laptop next to you (preferably connected to a large screen) and changes while you watch. New characters
-become real 3D models (Gemini draws three designs, you pick one, Meshy turns it into a model with animations); sound effects come from ElevenLabs.
+**Build real 3D games just by talking.** Press a clicker, say *"a dragon that breathes fire"*, and Claude builds it.
+The game runs on a second laptop next to you and changes while you watch. Works in any language.
 
-Works in any language: you pick yours once, and Claude listens, talks and writes the game texts in it.
+## How it works
 
-## Install (once, on the Mac you talk to)
+1. **You talk.** Click, speak your wish, click again. No keyboard needed.
+2. **Claude builds.** Code, lighting, effects, sounds: straight into the game.
+3. **You pick.** For a new character Claude shows three designs. Say "the second one" and a few minutes later
+   it walks around in your game as a real 3D model.
+4. **You play.** On the second laptop, preferably on a big screen.
 
-1. Put this folder at exactly this place (the clicker config points there):
+## What you need
+
+- A **Mac** with [Claude Desktop](https://claude.ai/download) (the one you talk to)
+- A **second laptop** with a browser (any computer, nothing to install)
+- A **presentation clicker** and the free speech-to-text app [Handy](https://handy.computer)
+- Accounts at **Gemini**, **Meshy** and **ElevenLabs** for the pictures, 3D models and sounds (paid, per use)
+
+## Install
+
+1. Put this folder in your Claude skills:
+   ```bash
+   git clone https://github.com/chriswaalberg/voice-controlled-game-dev.git ~/.claude/skills/voice-controlled-game-dev
    ```
-   ~/.claude/skills/voice-controlled-game-dev/
-   ```
-   From git (private repo: ask for an invite first): `git clone https://github.com/chriswaalberg/voice-controlled-game-dev.git ~/.claude/skills/voice-controlled-game-dev`.
-   From a zip: unpack it and move the folder there (Finder: Go → Go to Folder → `~/.claude/skills`).
-2. Open Claude Desktop, go to the **Code** tab, start a session in any folder and say: **"first time setup"** (in your own language is fine).
-   Claude asks your language, checks this Mac and walks you through the rest, one step at a time: the API keys (paid), Handy, the clicker,
-   and the second laptop (that one installs nothing: it only opens the game in a browser).
-3. Then: **"new game"**.
+2. In Claude Desktop, open the **Code** tab and say **"first time setup"**.
+   Claude asks your language, checks what is missing and walks you through it, one step at a time.
+3. Say **"new game"** and tell Claude what you want to make.
 
-What you need and what it costs: see [template/README.md](template/README.md) ("What you need" and step 0).
-Check this Mac any time: `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`.
+Want to look ahead? The full guide is in [template/README.md](template/README.md).
 
-## Sharing it on
-Share this folder (or its git repo) as is. Never share `~/.config/voice-controlled-game-dev/.env` (your keys) and
-never put a key in this folder. Your games stay in `~/Documents/Coding/VoiceControlledGameDev/`.
+## Good to know
+
+- **Your keys stay on your Mac**, in `~/.config/voice-controlled-game-dev/.env`. Claude never reads them,
+  and they never end up in a game or in git.
+- **Every game is its own folder** in `~/Documents/Coding/VoiceControlledGameDev/`, with its own history:
+  say "undo" and the last wish is gone.
+- **Costs** of every paid call are noted in the game's `CREDITS.md`.
+
+## License
+
+[MIT](LICENSE): use it, change it, share it.
