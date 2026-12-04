@@ -1,9 +1,9 @@
--- Voice game: a presentation clicker as microphone button, for Claude Desktop.
--- Machine-wide: works for whichever voice game is open in Claude Desktop (it talks to http://localhost:5173).
+-- Voice controlled game development: a presentation clicker as microphone button, for Claude Desktop.
+-- Machine-wide: works for whichever game is open in Claude Desktop (it talks to http://localhost:5173).
 --
 -- Installation: see the template's README.md (short: install Hammerspoon, grant Accessibility, put this line in
 -- ~/.hammerspoon/init.lua:
---   dofile(os.getenv("HOME") .. "/.claude/skills/voice-game/hammerspoon/init.lua")
+--   dofile(os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/init.lua")
 -- and "Reload Config").
 --
 -- How it works (measured: the clicker sends PageDown and PageUp):
@@ -20,7 +20,7 @@ local HANDY_KEY    = "space"
 local BUTTON_TALK  = "pagedown"
 local BUTTON_STOP  = "pageup"
 local GAME         = "http://localhost:5173"
-local HANDY_SCRIPT = os.getenv("HOME") .. "/.claude/skills/voice-game/hammerspoon/handy_mode.py"
+local HANDY_SCRIPT = os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/handy_mode.py"
 
 local voice = {}
 local listening = false
@@ -68,7 +68,7 @@ local function claudeReadyForInput()
     hs.eventtap.leftClick({ x = f.x + f.w / 2, y = f.y + math.min(f.h / 2, 20) })
     hs.mouse.absolutePosition(mouse)
   else
-    print("voice game: input field not found, Handy pastes wherever the focus is")
+    print("game dev: input field not found, Handy pastes wherever the focus is")
   end
 end
 
@@ -148,7 +148,7 @@ end, function()
   end
 end)
 
--- One switch in the menu bar: 🎮 = voice game mode, 💬 = normal.
+-- One switch in the menu bar: 🎮 = game dev mode, 💬 = normal.
 -- Turns the clicker on/off, adjusts Handy (shortcut, Auto Submit) and keeps this Mac awake while playing.
 -- The mode is remembered, also after a restart.
 local function handyMode(mode)
@@ -157,7 +157,7 @@ local function handyMode(mode)
   -- Wait until Handy is really closed (otherwise it writes its old settings back), then adjust and reopen.
   hs.timer.waitUntil(function() return hs.application.get("Handy") == nil end, function()
     local out, ok = hs.execute("/usr/bin/python3 '" .. HANDY_SCRIPT .. "' " .. mode)
-    print("voice game: " .. (out or ""))
+    print("game dev: " .. (out or ""))
     if not ok then notify("⚠️ Adjusting Handy failed", 3) end
     hs.application.launchOrFocus("Handy")
   end, 0.2)
@@ -168,15 +168,15 @@ local function setMode(on, quiet)
   if on then voice.talk:enable(); voice.stop:enable() else voice.talk:disable(); voice.stop:disable() end
   hs.caffeinate.set("displayIdle", on)
   voice.menu:setTitle(on and "🎮" or "💬")
-  voice.menu:setTooltip(on and "Voice game mode (click = normal)" or "Normal (click = voice game)")
+  voice.menu:setTooltip(on and "Game dev mode (click = normal)" or "Normal (click = game dev mode)")
   if not quiet then
     handyMode(on and "game" or "normal")
-    notify(on and "🎮 Voice game mode on" or "💬 Normal mode", 2)
+    notify(on and "🎮 Game dev mode on" or "💬 Normal mode", 2)
   end
 end
 
 voice.menu = hs.menubar.new()
 voice.menu:setClickCallback(function() setMode(not hs.settings.get("voicegame.on")) end)
 setMode(hs.settings.get("voicegame.on") ~= false, true) -- first time: on
-notify("🎮 Voice game clicker is on", 2)
+notify("🎮 Game dev clicker is on", 2)
 return voice

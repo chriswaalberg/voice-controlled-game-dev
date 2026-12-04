@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Puts Handy in voice game mode or back to normal: python3 handy_mode.py game|normal
+# Puts Handy in game dev mode or back to normal: python3 handy_mode.py game|normal
 # Handy has no profiles; this script only changes the few settings that differ.
 # Hammerspoon calls it while Handy is closed (Handy reads its settings at startup).
 import json, os, sys

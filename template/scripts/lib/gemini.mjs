@@ -35,7 +35,7 @@ export const imagePart = (file) => ({ inlineData: { mimeType: 'image/png', data:
 /** Sends the parts (images and text) and returns the image as a Buffer. */
 export async function geminiImage(parts, label = 'gemini', aspectRatio = '3:4') {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY is missing (put it in .env or ~/.config/voice-game/.env)');
+  if (!key) throw new Error('GEMINI_API_KEY is missing (put it in .env or ~/.config/voice-controlled-game-dev/.env)');
   for (let attempt = 1; ; attempt++) {
     const t0 = Date.now();
     const res = await fetch(API, {

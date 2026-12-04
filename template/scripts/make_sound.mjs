@@ -2,7 +2,7 @@
 // and logs every call (prompt, credits) in assets/sounds/log.jsonl.
 //   node scripts/make_sound.mjs              all sounds that do not exist yet
 //   node scripts/make_sound.mjs owl alarm    only these (also when they already exist: made again)
-// Key: ELEVENLABS_API_KEY from the environment (or .env, or ~/.config/voice-game/.env).
+// Key: ELEVENLABS_API_KEY from the environment (or .env, or ~/.config/voice-controlled-game-dev/.env).
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import './lib/env.mjs';

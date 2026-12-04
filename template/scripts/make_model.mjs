@@ -39,7 +39,7 @@ const concept = (view) => join(dir, `concept_${view}.png`);
 
 const MESHY = 'https://api.meshy.ai/openapi/v1';
 const KEY = process.env.MESHY_API_KEY;
-if (!KEY) throw new Error('MESHY_API_KEY is missing (put it in .env or ~/.config/voice-game/.env)');
+if (!KEY) throw new Error('MESHY_API_KEY is missing (put it in .env or ~/.config/voice-controlled-game-dev/.env)');
 const headers = { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' };
 
 // Quadrupeds: leopard animations (fighting stance, stalking, running, pouncing, flinching, death, lying down).

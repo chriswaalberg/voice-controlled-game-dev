@@ -1,16 +1,37 @@
-# Voice game: what you need to do yourself
+# Voice controlled game development: what you need to do yourself
 
-About 10 minutes, once. After that, no keyboard ever again: just talking and the clicker.
+About 30 minutes, once per Mac. After that, no keyboard ever again: just talking and the clicker.
+Easiest: open Claude Desktop (Code tab) and say "eerste keer instellen". Claude checks what is there and walks you
+through the rest, one step at a time.
 
 ## What it looks like
 - **This MacBook:** Claude Desktop, with the conversation on the left and the **workshop** in the side panel on the right
   (`http://localhost:5173/`). Everything you need to see shows up on the workshop: choice sheets, new models,
   Gemini/Meshy progress and the latest wishes. There is never a second page.
-- **The other MacBook:** only the game, full screen. Its address (`http://<ip>:5173/game`) is always at the bottom of the workshop.
+- **The other MacBook:** only the game, full screen, updating live while Claude builds. Its address
+  (`http://<ip>:5173/game`) is always at the bottom of the workshop.
+
+## What you need
+- Two Macs on the same Wi-Fi. This one runs Claude Desktop; the other one only needs Chrome.
+- Claude Desktop with Claude Code (https://claude.ai/download), Homebrew (https://brew.sh), Node 20.19 or newer
+  (`brew install node`).
+- A presentation clicker (any one that sends PageDown/PageUp) and the free app Handy (https://handy.computer).
+- Optional: a gamepad for the other Mac.
+- Paid accounts for the AI services (step 0). Check `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`
+  to see what is still missing.
 
 ## 0. API keys (once per Mac)
 
-Put the keys in `~/.config/voice-game/.env` (shared by every voice game; a game's own `.env` wins if it has one):
+All three are paid; every call is noted in the game's `CREDITS.md`.
+
+| Service | Makes | Where to get the key | Note |
+|---|---|---|---|
+| Gemini | the design pictures (choice sheets) | https://aistudio.google.com/apikey | turn on billing for the project: the image model isn't free |
+| Meshy | the 3D models and animations | https://www.meshy.ai/developers/keys | the API uses credits from a paid plan |
+| ElevenLabs | sound effects | https://elevenlabs.io/app/settings/api-keys | the key only needs the right **Sound Effects** |
+
+Put the keys in `~/.config/voice-controlled-game-dev/.env` (shared by every game; a game's own `.env` wins if it
+has one). Claude can make the empty file and open it for you; paste the keys yourself, never in the chat:
 
 ```
 GEMINI_API_KEY=...
@@ -27,13 +48,13 @@ brew install --cask hammerspoon
 - Open Hammerspoon and give it **Accessibility** rights (System Settings → Privacy & Security → Accessibility).
 - Menu bar icon → **Open Config**, put this line in `~/.hammerspoon/init.lua`:
   ```lua
-  dofile(os.getenv("HOME") .. "/.claude/skills/voice-game/hammerspoon/init.lua")
+  dofile(os.getenv("HOME") .. "/.claude/skills/voice-controlled-game-dev/hammerspoon/init.lua")
   ```
-- Menu bar icon → **Reload Config**. You'll see "🎮 Voice game mode on".
+- Menu bar icon → **Reload Config**. You'll see "🎮 Game dev mode on".
 
-The clicker works for whichever voice game is open in Claude Desktop: nothing to change per game.
+The clicker works for whichever game is open in Claude Desktop: nothing to change per game.
 
-The menu bar now has one switch: **🎮** = voice game mode, **💬** = normal. One click switches everything:
+The menu bar now has one switch: **🎮** = game dev mode, **💬** = normal. One click switches everything:
 the clicker on/off, Handy (shortcut Option+Space with Auto Submit ↔ your own shortcut without Auto Submit),
 and this Mac stays awake while 🎮 is on. The mode is remembered after a restart.
 

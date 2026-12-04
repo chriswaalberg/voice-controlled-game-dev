@@ -1,22 +1,42 @@
 ---
-name: voice-game
-description: Start a new voice-built 3D game (Three.js, Meshy models, workshop side panel) or continue an existing one. Use when the user says things like "nieuwe game", "nieuw spel maken", "verder met <game>", "verder met de karts/het labyrint", "welke games hebben we", or wants to update the workshop tooling of a game.
+name: voice-controlled-game-dev
+description: Voice controlled game development - build 3D games (Three.js, Meshy models, workshop side panel) just by talking to Claude. Use to set it up on a Mac for the first time, start a new game or continue an existing one. Triggers - "nieuwe game", "nieuw spel maken", "verder met <game>", "verder met de karts/het labyrint", "welke games hebben we", "instellen", "eerste keer", "setup", "werkt alles?", or updating the workshop tooling of a game.
 ---
 
-# Voice games
+# Voice controlled game development
 
-A father and son build 3D games by talking to Claude (Dutch speech-to-text). Every game is its own folder and
-git repo in `~/Documents/Coding/VoiceGames/<name>`. Each game carries its own copy of the workshop tooling
-(Gemini + Meshy model pipeline, workshop side panel, base/input/models modules) and its own `CLAUDE.md` and game
-memory (`GAME.md`; older games: `SPEL.md`). Opening a session in a game folder loads everything needed.
+A parent and child (or anyone) build 3D games by talking to Claude (Dutch speech-to-text via Handy, a presentation
+clicker as microphone button). Two Macs: on this one Claude Desktop shows the conversation and the **workshop**
+(choice sheets, new models, progress); the **second Mac** only shows the game, full screen, and updates live while
+Claude builds. Every game is its own folder and git repo in `~/Documents/Coding/VoiceGames/<name>`, with its own copy
+of the workshop tooling (Gemini + Meshy model pipeline, ElevenLabs sounds, workshop side panel) and its own `CLAUDE.md`
+and game memory (`GAME.md`; older games: `SPEL.md`). Opening a session in a game folder loads everything needed.
 
-- Template for new games: `~/.claude/skills/voice-game/template/` (English names throughout).
-- Shared API keys (Gemini, Meshy, ElevenLabs): `~/.config/voice-game/.env`. Never read or print it.
-- Presentation clicker / Handy mic integration: `~/.claude/skills/voice-game/hammerspoon/` (machine-wide;
-  `~/.hammerspoon/init.lua` does `dofile` on its `init.lua`).
+- This skill: `~/.claude/skills/voice-controlled-game-dev/` (it must live exactly there: the clicker config points to it).
+- Template for new games: `template/` (English names throughout). Its `README.md` is the guide for people.
+- Shared API keys (Gemini, Meshy, ElevenLabs): `~/.config/voice-controlled-game-dev/.env`. Never read or print it.
+- Clicker / Handy integration: `hammerspoon/` (machine-wide; `~/.hammerspoon/init.lua` does `dofile` on its `init.lua`).
 - Every game serves on http://localhost:5173 (`/` = workshop, `/game` = the game); run one game at a time.
 
 Talk to the user in Dutch, short and plain.
+
+## First time on this Mac (or "werkt alles?")
+Do this before a first new game too, if `~/.config/voice-controlled-game-dev/.env` doesn't exist yet.
+
+1. Explain in three sentences how it works: you talk (clicker + Handy), Claude builds, the game runs live on a
+   **second Mac** next to you (any Mac with Chrome on the same Wi-Fi); paid accounts at Gemini, Meshy and ElevenLabs
+   make the models and sounds.
+2. Run `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`. It only says OK / MISSING (never key values).
+3. Go through what is missing **one step at a time**, in the order of `template/README.md` (step 0 keys, 1 Hammerspoon,
+   2 Handy, 3 second Mac), and run the check again after each step. Do what you can yourself (`brew install ...`,
+   adding the `dofile` line to `~/.hammerspoon/init.lua`); the user does what needs their hands (accounts, payment,
+   System Settings rights, Handy's settings).
+4. Keys: if the file doesn't exist, create it with empty lines (`GEMINI_API_KEY=` etc., `chmod 600`) and open it
+   for the user with `open -e`. They make the keys via the links in README step 0 and paste them in themselves.
+   **Never ask for a key in the chat and never read the file.**
+5. Second Mac: give them the command from README step 3 with the real address (this Mac's Wi-Fi IP:
+   `ipconfig getifaddr en0`). Only once a game's dev server runs does that address answer.
+6. All OK: "Klaar! Zeg 'nieuwe game' en vertel wat je wilt maken."
 
 ## Which games are there?
 ```bash
@@ -38,19 +58,23 @@ Show them as a short numbered list (name + one line about what the game is).
    name they give.
 2. Run (takes about a minute, mostly `npm install`):
    ```bash
-   ~/.claude/skills/voice-game/new_game.sh <name>
+   ~/.claude/skills/voice-controlled-game-dev/new_game.sh <name>
    ```
+   If it says keys are missing, do "First time" first.
 3. Open a session in the new folder as in "Continue" step 3, with the brief "Nieuwe game: start de dev-server en
    wacht op het eerste idee". The game starts empty; the first wish describes what it becomes.
 
 ## Workshop tooling improved inside a game?
 Improvements to the reusable parts (scripts/, workshop/, src/workshop.js, src/status.js, src/base.js,
-src/input.js, src/models.js, vite.config.js, index.html, CLAUDE.md rules) belong in the template too, so the next
-game gets them. Ask the user first, then copy only those files from the game into `template/` (never game code,
-assets, GAME.md, .env). Games made from the template use the same English names; the two older games
-(`kart-racing`, `labyrinth`) use the older Dutch names (`scripts/maak_model.mjs`, `SPEL.md`, ...), so port changes by
-hand there. Then commit in the skill folder (`git -C ~/.claude/skills/voice-game commit -am "..."`).
+src/input.js, src/models.js, vite.config.js, index.html, CLAUDE.md rules, scripts/meshy_animations.md) belong in the
+template too, so the next game gets them. Ask the user first, then copy only those files from the game into
+`template/` (never game code, assets, GAME.md, .env). Games made from the template use the same English names; older
+games (`kart-racing`, `labyrinth`, if present) use Dutch names (`scripts/maak_model.mjs`, `SPEL.md`, ...), so port
+changes by hand there. Then commit in the skill folder (`git -C ~/.claude/skills/voice-controlled-game-dev commit -am "..."`).
 
 ## Keys missing?
-If a script says a key is missing: the user puts `GEMINI_API_KEY=...`, `MESHY_API_KEY=...`,
-`ELEVENLABS_API_KEY=...` in `~/.config/voice-game/.env` themselves (do not ask them to paste keys in chat).
+If a script says a key is missing: see "First time" step 4. The user fills in `GEMINI_API_KEY=...`,
+`MESHY_API_KEY=...`, `ELEVENLABS_API_KEY=...` in `~/.config/voice-controlled-game-dev/.env` themselves.
+
+## Sharing this skill
+Someone else gets the whole folder (`README.md` at the top says how to install it). Never share `.env` or games.

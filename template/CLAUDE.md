@@ -1,4 +1,4 @@
-# Voice game: sculpting a 3D game together
+# Voice controlled game development: sculpting a 3D game together
 
 A parent and child build a 3D game together just by talking to you.
 Their wishes arrive through speech-to-text (Handy) **in Dutch**, so they can be messy, short or half misheard.
@@ -12,7 +12,7 @@ the workshop); Vite reloads automatically as soon as you save a file. The side p
 - **Never make a second page, debug page or extra tab**: they won't see it. If something doesn't fit an existing
   kind, add a kind to `src/workshop.js`.
 - Start of a session: if the dev server isn't running (no answer from `curl -s http://localhost:5173/`), start it
-  with preview_start `voice-game`. Make sure the side panel shows the workshop (`/`), not the game.
+  with preview_start `dev-server`. Make sure the side panel shows the workshop (`/`), not the game.
 - After a new wish or choice: set the workshop back to `{ kind: 'idle' }` as soon as there is nothing left to choose or show.
 
 ## The game's memory: `GAME.md`
@@ -72,7 +72,7 @@ Everything that deserves its own look becomes a real 3D model. This is how:
 Small things (a coin, a bullet, grass, effects, light) you just make in code, without Meshy.
 The art style is in `style.txt`; if someone asks for a different style, change it there.
 Other animations for a figure: `ANIMS="0:idle,30:walk,15:run,..." node scripts/make_model.mjs ...`
-(ids from Meshy's animation library; also look at `characters/*/animations.json` in `~/Documents/Coding/HeroQuest XCOM`, if present).
+(ids from Meshy's animation library; tried and tested ones are in `scripts/meshy_animations.md`).
 Only new animations for an existing figure (cheap, same skeleton): `ANIMS_ONLY=1 ANIMS="..." node scripts/make_model.mjs <name> -`.
 Rebuild a model after changing `scripts/lib/optimize.mjs` or `assets/<name>/rigid.json` (free): `node scripts/rebuild_model.mjs <name>`.
 
@@ -99,15 +99,15 @@ Same rhythm: "Kies maar!", stop.
 - `src/status.js`, `src/workshop.js`, `index.html` and `workshop/screen.js`'s kinds belong to the workshop, not the game: keep them intact.
   `game.html` does not load `src/status.js`: no status badge on the game screen.
 - Don't run a build and don't start a second dev server (see: Start of a session).
-- API keys are in `.env` or `~/.config/voice-game/.env` (the scripts read them themselves). Never read them and never let them
+- API keys are in `.env` or `~/.config/voice-controlled-game-dev/.env` (the scripts read them themselves). Never read them and never let them
   end up in the game code or in git.
 - Keep it friendly and suitable for a child.
 - Note costs and sources of paid calls and outside material in `CREDITS.md`.
 
 ## Where this setup comes from
-This project was made from the template in the `voice-game` skill (`~/.claude/skills/voice-game/template/`).
+This project was made from the template in the `voice-controlled-game-dev` skill (`~/.claude/skills/voice-controlled-game-dev/template/`).
 When you improve the workshop tooling here (`scripts/`, `src/workshop.js`, `src/models.js`, `src/base.js`,
 `src/input.js`, `src/status.js`, `index.html`, `vite.config.js`, `.claude/settings.json`, this `CLAUDE.md`),
 the template should get the same improvement. Never copy it back on your own: mention it in one sentence when the
-grown-up is at the keyboard (not during play) and copy it to `~/.claude/skills/voice-game/template/` only after a clear yes.
+grown-up is at the keyboard (not during play) and copy it to `~/.claude/skills/voice-controlled-game-dev/template/` only after a clear yes.
 Game-specific files (`src/main.js` and the game's own files, `GAME.md`, `style.txt`, `assets/`, `public/`) never go back.
