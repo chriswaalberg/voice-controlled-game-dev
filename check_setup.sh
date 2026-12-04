@@ -26,6 +26,9 @@ command -v git >/dev/null && ok "git" || miss "git" "xcode-select --install"
 if grep -qs "skills/voice-controlled-game-dev/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua"; then ok "Hammerspoon config line"
 else miss "Hammerspoon config line" "add the dofile line from README step 1 to ~/.hammerspoon/init.lua"; fi
 
+lang_file="$HOME/.config/voice-controlled-game-dev/language"
+if [ -s "$lang_file" ]; then ok "Language: $(head -1 "$lang_file")"; else miss "Language" "put a code like en, de or fr in $lang_file"; fi
+
 echo "API keys (in $env_file):"
 for k in GEMINI_API_KEY MESHY_API_KEY ELEVENLABS_API_KEY; do
   if grep -qs "^${k}=..*" "$env_file"; then ok "$k"; else miss "$k" "see README step 0"; fi
@@ -37,6 +40,6 @@ if [ -d "$games" ]; then
   ok "$games ($n games)"
 else echo "  (none yet: the first new game makes $games)"; fi
 
-echo "Can't check from here: a presentation clicker, the second MacBook with Chrome, both Macs on the same Wi-Fi (README step 3)."
+echo "Can't check from here: a presentation clicker, the second laptop with a browser, both on the same Wi-Fi (README step 3)."
 echo "Full guide: $skill/template/README.md"
 [ "$missing" -eq 0 ] && echo "All set." || echo "$missing thing(s) to do."

@@ -179,10 +179,10 @@ async function poll() {
 }
 poll();
 
-// The game address for the other Mac, always at the bottom.
+// The game address for the second laptop, always at the bottom.
 fetch('/address.json')
   .then((r) => r.json())
   .then(({ game }) => {
-    if (game) document.getElementById('address').innerHTML = `Game on the other Mac: <b>${game}</b>`;
+    if (game) document.getElementById('address').innerHTML = `Game on the second laptop: <b>${game}</b>`;
   })
   .catch(() => {});

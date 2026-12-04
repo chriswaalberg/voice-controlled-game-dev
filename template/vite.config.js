@@ -44,7 +44,7 @@ const statusPlugin = {
       } catch {}
       json(res, wishes);
     });
-    // The game address for the other Mac (the IP address in the home network can change).
+    // The game address for the second laptop (the IP address in the home network can change).
     server.middlewares.use('/address.json', (req, res) => {
       const ip = Object.values(networkInterfaces()).flat()
         .find((a) => a && a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254'))?.address;
@@ -57,7 +57,7 @@ const statusPlugin = {
 export default defineConfig({
   plugins: [progress, statusPlugin],
   server: {
-    host: true,      // reachable from the second MacBook in your home network
+    host: true,      // reachable from the second laptop in your home network
     port: 5173,
     strictPort: true,
     watch: { ignored: ['**/assets/**'] },

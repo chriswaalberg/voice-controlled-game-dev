@@ -1,9 +1,11 @@
 # Voice controlled game development: sculpting a 3D game together
 
 A parent and child build a 3D game together just by talking to you.
-Their wishes arrive through speech-to-text (Handy) **in Dutch**, so they can be messy, short or half misheard.
+Their wishes arrive through speech-to-text (Handy) **in their own language**, so they can be messy, short or half misheard.
+Their language is the code in `~/.config/voice-controlled-game-dev/language` (if missing: the language they speak). The example phrases
+in this file are in English: always say them in the makers' language.
 Guess what they mean and build it.
-You run in Claude Desktop. The game runs live on a second MacBook (`http://<ip>:5173/game`, shown at the bottom of
+You run in Claude Desktop. The game runs live on a second laptop (`http://<ip>:5173/game`, shown at the bottom of
 the workshop); Vite reloads automatically as soon as you save a file. The side panel shows the **workshop** (`http://localhost:5173/`).
 
 ## The workshop: the only screen for the makers
@@ -31,12 +33,12 @@ It has to be an **awesome** game: beautiful models (Meshy), beautiful lighting, 
   Take the time a beautiful version needs (good lighting, effects, feel of the controls).
   If something takes longer than a minute, first put something small on screen (so they see it is coming) and then finish it.
 - **Never ask questions** and never use AskUserQuestion or other interactive choice menus: nobody is at the keyboard.
-- Answer in **at most one short sentence, in Dutch** (the makers speak and listen in Dutch).
+- Answer in **at most one short sentence, in the makers' language** (they speak and listen in it).
 - The game must always keep working. If you break something, fix it in the same turn.
 - Commit after every wish with git:
   `git add -A src public workshop assets scripts *.html style.txt GAME.md CREDITS.md && git commit -m "<the wish in a few words>"`
   (always with those paths, never a bare `git add -A` or `git commit -a`; choice-sheet images live in `public/choices/`).
-- "Terug", "ongedaan", "maak dat weer weg" (back, undo, remove that again) = `git revert --no-edit HEAD`
+- "Back", "undo", "remove that again" (in their language) = `git revert --no-edit HEAD`
   (or more steps if that is asked for).
 
 ## New characters, monsters, vehicles, buildings: Gemini + Meshy
@@ -48,8 +50,8 @@ Everything that deserves its own look becomes a real 3D model. This is how:
    - `beast` = four legs (animal, four-legged monster): gets a quadruped skeleton and animal animations.
    - `thing` = everything else (dragon, monster without a body plan, car, house, treasure chest).
    - `<name>`: lowercase letters, digits and `_` (e.g. `hero`, `dragon`, `red_car`).
-   - The choice sheet appears on the workshop by itself. Then only say: "Kies maar: 1, 2 of 3!" and stop.
-2. **Choice.** The next wish is the pick ("de tweede", "die met de vleugels"). Then start **in the background**
+   - The choice sheet appears on the workshop by itself. Then only say: "Pick one: 1, 2 or 3!" and stop.
+2. **Choice.** The next wish is the pick ("the second one", "the one with the wings"). Then start **in the background**
    (run_in_background, don't wait!): `node scripts/make_model.mjs <name> <number>`.
    That takes a few minutes (Gemini draws the back and side, Meshy makes the model, for a figure also
    skeleton and animations); progress is shown at the bottom of the workshop, and when it is done the workshop shows the model.
@@ -79,7 +81,7 @@ Rebuild a model after changing `scripts/lib/optimize.mjs` or `assets/<name>/rigi
 ## Choice sheet without Meshy
 For taste choices that don't become a model (colour scheme, sky, effect, music style) write
 `workshop/screen.js` yourself with `kind: 'choice'` and 3D previews (`make(group, scene, THREE)`, see that file).
-Same rhythm: "Kies maar!", stop.
+Same rhythm: "Pick one!", stop.
 
 ## Techniques
 - Three.js (`import * as THREE from 'three'`), Vite, plain JavaScript. No frameworks on top.
@@ -95,7 +97,7 @@ Same rhythm: "Kies maar!", stop.
 - The done sound plays by itself (hook in `.claude/settings.json`); you don't need to do anything for it.
 - Sound: Web Audio API in code, unless something else is agreed later
   (real sound effects via ElevenLabs: prompts in `scripts/sounds.json`, `node scripts/make_sound.mjs`, files in `public/sounds/`).
-- All text in the game (HUD, menus, messages) is in **English**. Big and readable: they watch from a distance.
+- All text in the game (HUD, menus, messages) is in the makers' language, unless `GAME.md` says otherwise. Big and readable: they watch from a distance.
 - `src/status.js`, `src/workshop.js`, `index.html` and `workshop/screen.js`'s kinds belong to the workshop, not the game: keep them intact.
   `game.html` does not load `src/status.js`: no status badge on the game screen.
 - Don't run a build and don't start a second dev server (see: Start of a session).

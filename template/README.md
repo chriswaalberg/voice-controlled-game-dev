@@ -1,26 +1,26 @@
 # Voice controlled game development: what you need to do yourself
 
-About 30 minutes, once per Mac. After that, no keyboard ever again: just talking and the clicker.
-Easiest: open Claude Desktop (Code tab) and say "eerste keer instellen". Claude checks what is there and walks you
+About 30 minutes, once, on the Mac you talk to. The second laptop installs nothing. After that, no keyboard ever again: just talking and the clicker.
+Easiest: open Claude Desktop (Code tab) and say "first time setup" (any language). Claude checks what is there and walks you
 through the rest, one step at a time.
 
 ## What it looks like
-- **This MacBook:** Claude Desktop, with the conversation on the left and the **workshop** in the side panel on the right
+- **This Mac** (the one you talk to): Claude Desktop, with the conversation on the left and the **workshop** in the side panel on the right
   (`http://localhost:5173/`). Everything you need to see shows up on the workshop: choice sheets, new models,
   Gemini/Meshy progress and the latest wishes. There is never a second page.
-- **The other MacBook:** only the game, full screen, updating live while Claude builds. Its address
+- **The second laptop** (any computer with a browser, preferably connected to a big screen): only the game, full screen, updating live while Claude builds. Its address
   (`http://<ip>:5173/game`) is always at the bottom of the workshop.
 
 ## What you need
-- Two Macs on the same Wi-Fi. This one runs Claude Desktop; the other one only needs Chrome.
+- A Mac that runs Claude Desktop (the clicker setup only works on a Mac), and a second laptop with a browser, on the same Wi-Fi.
 - Claude Desktop with Claude Code (https://claude.ai/download), Homebrew (https://brew.sh), Node 20.19 or newer
   (`brew install node`).
 - A presentation clicker (any one that sends PageDown/PageUp) and the free app Handy (https://handy.computer).
-- Optional: a gamepad for the other Mac.
+- Optional: a gamepad for the second laptop.
 - Paid accounts for the AI services (step 0). Check `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`
   to see what is still missing.
 
-## 0. API keys (once per Mac)
+## 0. API keys (once)
 
 All three are paid; every call is noted in the game's `CREDITS.md`.
 
@@ -71,30 +71,33 @@ In normal mode (💬) PageDown/PageUp simply do what they always do.
 
 - **Transcribe** shortcut: **Option + Space** (Hammerspoon can't press `fn`).
 - **Auto Submit**: on, with **Enter**.
-- **Language**: Dutch.
+- **Language**: set by the 🎮 switch, from `~/.config/voice-controlled-game-dev/language` (a code like `en`, `de` or `fr`).
 - You don't have to do this by hand: the 🎮/💬 switch changes Handy (Handy restarts briefly).
   Your own settings are saved when switching to 🎮 and restored with 💬.
 
-## 3. The other MacBook
+## 3. The second laptop
 
-- Both Macs on the same Wi-Fi network.
-- On that Mac, paste in Terminal (game full screen, Mac stays awake), with the address from the bottom of the workshop:
+Nothing to install. Any computer with a browser on the same Wi-Fi will do; a big screen on it makes it more fun.
+
+- Open the address from the bottom of the workshop (`http://<ip>:5173/game`) in a browser and make it full screen.
+  The IP address can change after a while; the current address is always at the bottom of the workshop.
+  If you accidentally open the address without `/game`, the workshop sends you on to the game by itself.
+- Click once in the game (for sound and gamepad). Pair the gamepad with *that* laptop.
+- Make sure it doesn't go to sleep while you play. Is it a Mac? Then this one line in Terminal does it all
+  (full screen, sound on, stays awake):
   ```bash
   caffeinate -dis & open -na 'Google Chrome' --args --new-window --app=http://<ip>:5173/game --start-fullscreen --autoplay-policy=no-user-gesture-required
   ```
-  The IP address can change after a while; the current address is always at the bottom of the workshop.
-  If you accidentally open the address without `/game`, the workshop sends you on to the game by itself.
-- Click once in the game (for sound and gamepad). Pair the gamepad with *that* Mac.
 
 ## 4. Every time
 
 1. Open Claude Desktop and the session of this game (or a new one in this folder).
 2. Press the clicker and say something. At the start of a session Claude sets up the dev server and the workshop itself.
-3. Open the game on the other Mac (address at the bottom of the workshop).
+3. Open the game on the second laptop (address at the bottom of the workshop).
 
 Leave this Mac open and on: if it sleeps, Claude pauses.
 
 - **Glass ding** = done. **Funk sound** = Claude is waiting for something on the laptop.
-- Saying "terug" or "ongedaan" undoes the last wish.
-- New character: three pictures on the workshop, say "de tweede". The 3D model appears in the game by itself
+- Saying "back" or "undo" (in your language) undoes the last wish.
+- New character: three pictures on the workshop, say "the second one". The 3D model appears in the game by itself
   a few minutes later, and the workshop shows it rotating.

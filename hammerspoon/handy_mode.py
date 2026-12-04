@@ -8,7 +8,10 @@ DIR = os.path.expanduser('~/Library/Application Support/com.pais.handy')
 STORE = os.path.join(DIR, 'settings_store.json')
 NORMAL = os.path.join(DIR, 'voicegame_normal.json')  # your own settings, saved when switching to game mode
 
-GAME = {'auto_submit': True, 'auto_submit_key': 'enter', 'selected_language': 'nl', 'shortcut': 'option_left+space'}
+# The makers' language (a code like nl, en, de) is in ~/.config/voice-controlled-game-dev/language; missing = auto.
+LANG_FILE = os.path.expanduser('~/.config/voice-controlled-game-dev/language')
+LANG = open(LANG_FILE).read().strip() if os.path.exists(LANG_FILE) else ''
+GAME = {'auto_submit': True, 'auto_submit_key': 'enter', 'selected_language': LANG or 'auto', 'shortcut': 'option_left+space'}
 DEFAULT_NORMAL = {'auto_submit': False, 'auto_submit_key': 'enter', 'selected_language': 'auto', 'shortcut': 'fn'}
 
 

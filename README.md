@@ -4,7 +4,9 @@ Build real 3D games just by talking to Claude. You press a clicker, say what you
 and Claude builds it. The game runs live on a second laptop next to you (preferably connected to a large screen) and changes while you watch. New characters
 become real 3D models (Gemini draws three designs, you pick one, Meshy turns it into a model with animations); sound effects come from ElevenLabs.
 
-## Install (once per Mac)
+Works in any language: you pick yours once, and Claude listens, talks and writes the game texts in it.
+
+## Install (once, on the Mac you talk to)
 
 1. Put this folder at exactly this place (the clicker config points there):
    ```
@@ -12,10 +14,10 @@ become real 3D models (Gemini draws three designs, you pick one, Meshy turns it 
    ```
    From git (private repo: ask for an invite first): `git clone https://github.com/chriswaalberg/voice-controlled-game-dev.git ~/.claude/skills/voice-controlled-game-dev`.
    From a zip: unpack it and move the folder there (Finder: Go → Go to Folder → `~/.claude/skills`).
-2. Open Claude Desktop, go to the **Code** tab, start a session in any folder and say: **"eerste keer instellen"**.
-   Claude checks this Mac and walks you through the rest, one step at a time: the API keys (paid), Handy, the clicker,
-   and the second Mac.
-3. Then: **"nieuwe game"**.
+2. Open Claude Desktop, go to the **Code** tab, start a session in any folder and say: **"first time setup"** (in your own language is fine).
+   Claude asks your language, checks this Mac and walks you through the rest, one step at a time: the API keys (paid), Handy, the clicker,
+   and the second laptop (that one installs nothing: it only opens the game in a browser).
+3. Then: **"new game"**.
 
 What you need and what it costs: see [template/README.md](template/README.md) ("What you need" and step 0).
 Check this Mac any time: `~/.claude/skills/voice-controlled-game-dev/check_setup.sh`.
