@@ -12,7 +12,7 @@ later it stands on the grid as a real 3D model. Don't like a change? Say *"undo"
 
 No code, no keyboard. Just ideas, out loud, in any language.
 
-![You talk to Claude on the laptop, the game grows on the big screen](docs/how-it-looks.png)
+![You talk into a microphone with a clicker, Claude works on the laptop, you play on the big screen](docs/how-it-looks.png)
 
 ## How it works
 
