@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+# Puts Handy in voice game mode or back to normal: python3 handy_mode.py game|normal
+# Handy has no profiles; this script only changes the few settings that differ.
+# Hammerspoon calls it while Handy is closed (Handy reads its settings at startup).
+import json, os, sys
+
+DIR = os.path.expanduser('~/Library/Application Support/com.pais.handy')
+STORE = os.path.join(DIR, 'settings_store.json')
+NORMAL = os.path.join(DIR, 'voicegame_normal.json')  # your own settings, saved when switching to game mode
+
+GAME = {'auto_submit': True, 'auto_submit_key': 'enter', 'selected_language': 'nl', 'shortcut': 'option_left+space'}
+DEFAULT_NORMAL = {'auto_submit': False, 'auto_submit_key': 'enter', 'selected_language': 'auto', 'shortcut': 'fn'}
+
+
+def read(s):
+    return {**{k: s[k] for k in ('auto_submit', 'auto_submit_key', 'selected_language')},
+            'shortcut': s['bindings']['transcribe']['current_binding']}
+
+
+def write(s, w):
+    for k in ('auto_submit', 'auto_submit_key', 'selected_language'):
+        s[k] = w[k]
+    s['bindings']['transcribe']['current_binding'] = w['shortcut']
+
+
+mode = sys.argv[1] if len(sys.argv) > 1 else ''
+if mode not in ('game', 'normal'):
+    sys.exit('usage: handy_mode.py game|normal')
+data = json.load(open(STORE))
+s = data['settings']
+if mode == 'game':
+    if read(s) != GAME:  # still in normal mode: save that first
+        json.dump(read(s), open(NORMAL, 'w'), indent=2)
+    write(s, GAME)
+else:
+    write(s, json.load(open(NORMAL)) if os.path.exists(NORMAL) else DEFAULT_NORMAL)
+tmp = STORE + '.tmp'
+json.dump(data, open(tmp, 'w'), indent=2, ensure_ascii=False)
+os.replace(tmp, STORE)
+print(mode, read(s))

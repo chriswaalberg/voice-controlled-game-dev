@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The Hammerspoon clicker recognises the side panel by this title: keep it "Workshop". -->
+  <title>Workshop</title>
+  <script>
+    // The workshop belongs on this Mac only (the side panel). From another computer: on to the game.
+    if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) location.replace('/game');
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #14161c; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
+    body { display: grid; grid-template-rows: auto 1fr auto; }
+    h1 { margin: 0; padding: 20px 24px 12px; font-size: clamp(24px, 4vw, 40px); }
+    main { min-height: 0; padding: 0 24px 12px; display: grid; }
+    footer { padding: 0 24px 20px; display: grid; gap: 10px; }
+
+    .options { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); grid-auto-rows: 1fr; min-height: 0; }
+    .option { position: relative; border-radius: 16px; overflow: hidden; background: #d9d9d9; min-height: 0; }
+    .option img, .option canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+    .number { position: absolute; top: 8px; left: 14px; font-size: clamp(56px, 9vw, 96px); font-weight: 900; text-shadow: 0 3px 12px rgba(0,0,0,.8); }
+    .title { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 14px; font-size: 22px; font-weight: 700; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+
+    .stage { position: relative; border-radius: 16px; overflow: hidden; min-height: 0; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .clip { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 28px; font-weight: 800; background: rgba(0,0,0,.55); padding: 6px 20px; border-radius: 999px; }
+
+    .idle { display: grid; align-content: center; justify-items: center; gap: 24px; text-align: center; }
+    .big { font-size: clamp(32px, 6vw, 64px); font-weight: 900; }
+    .recent { list-style: none; margin: 0; padding: 0; font-size: 22px; color: #a9afbd; display: grid; gap: 6px; }
+    .recent li:first-child { color: #fff; }
+
+    .measure { display: grid; align-content: start; gap: 16px; }
+    .measure .last { font-size: clamp(40px, 8vw, 88px); font-weight: 900; color: #5bd17a; min-height: 1.2em; }
+    .measure pre { margin: 0; font: 18px/1.5 ui-monospace, monospace; color: #cfd3dc; }
+
+    .step { font-size: 20px; color: #cfd3dc; }
+    .bar { height: 10px; margin-top: 6px; border-radius: 5px; background: #2a2e3a; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #5bd17a; transition: width .5s; }
+    .error .bar i { background: #e0585b; }
+    #status { font-size: 26px; font-weight: 800; min-height: 1.2em; }
+    #address { font-size: 18px; color: #8a90a0; }
+    #address b { color: #cfd3dc; user-select: all; }
+  </style>
+</head>
+<body>
+  <h1 id="heading"></h1>
+  <main id="content"></main>
+  <footer><div id="status"></div><div id="progress"></div><div id="address"></div></footer>
+  <script type="module" src="/src/workshop.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Game</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; color: #fff; }
+    canvas { display: block; }
+    #hud {
+      position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+      font: 800 56px/1.2 system-ui, sans-serif; text-shadow: 0 3px 12px rgba(0,0,0,.6); pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">Tell us what game<br>you want to make!</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "model": "eleven_text_to_sound_v3",
+  "promptInfluence": 0.5,
+  "sounds": {}
+}

@@ -1,0 +1,74 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Edit",
+      "Write",
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(node scripts/*)",
+      "Bash(ANIMS=* node scripts/*)",
+      "Bash(ANIMS_ONLY=* node scripts/*)",
+      "Bash(HEIGHT=* node scripts/*)",
+      "Bash(POLY=* node scripts/*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git revert *)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show *)",
+      "Bash(git checkout -- *)",
+      "Bash(ls*)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(npm install*)",
+      "Bash(npx vite build*)",
+      "Bash(curl -s http://localhost:5173*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Bash(cat .env*)",
+      "Bash(git push*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay -v 3 /System/Library/Sounds/Glass.aiff & curl -s -m 1 -o /dev/null 'http://localhost:5173/status?s=done' || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay -v 3 /System/Library/Sounds/Funk.aiff"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 1 -o /dev/null 'http://localhost:5173/status?s=building' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
