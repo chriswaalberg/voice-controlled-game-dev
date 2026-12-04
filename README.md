@@ -49,6 +49,10 @@ Want to look ahead? The full guide is in [template/README.md](template/README.md
   say "undo" and the last wish is gone.
 - **Costs** of every paid call are noted in the game's `CREDITS.md`.
 
+## Thanks
+
+Inspired by Bram and Benjamin from [Q42](https://www.q42.nl).
+
 ## License
 
 [MIT](LICENSE): use it, change it, share it.
