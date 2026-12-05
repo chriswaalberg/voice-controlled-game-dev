@@ -14,6 +14,7 @@ import { CONFIG } from './config.js';
 
 const keys = new Set();
 addEventListener('keydown', (e) => {
+  if (e.target.closest?.('input, textarea')) return; // typing in a text field (a name, a chat): not game controls
   keys.add(e.code);
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
 });
