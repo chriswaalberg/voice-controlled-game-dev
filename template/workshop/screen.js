@@ -5,6 +5,7 @@
 //   { kind: 'choice', question, options: [{ title, make(group, scene, THREE), update?(dt, group) }] }
 //                                              choice sheet with live 3D previews (colours, sky, effects)
 //   { kind: 'model', name, text? }             a model from src/models.json, rotating, playing all its animations
+//   { kind: 'model', names: [..], text? }      several models side by side
 //   { kind: 'measure', text? }                 key tester: shows every key press (also in window.keys)
 // scripts/lib/screen.mjs keeps this comment and replaces only the object below.
 export const screen = { kind: 'idle' };

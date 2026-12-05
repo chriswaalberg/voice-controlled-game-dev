@@ -58,30 +58,37 @@ function choice({ question, options = [] }) {
   });
 }
 
-function showModel({ name, text }) {
-  heading.textContent = text ?? name;
+function showModel({ name, names, text }) {
+  // One model, or several side by side ({ kind: 'model', names: ['kid', 'juf'] }).
+  names ??= [name];
+  heading.textContent = text ?? names.join(' + ');
   const stage = Object.assign(document.createElement('div'), { className: 'stage' });
   stage.innerHTML = '<div class="clip"></div>';
   content.replaceChildren(stage);
   const v = panel3d(stage, '#2a2e3a');
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(1.2, 64), new THREE.MeshStandardMaterial({ color: '#3a3f4d' }));
+  const n = names.length;
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1.2 + 0.5 * (n - 1), 64), new THREE.MeshStandardMaterial({ color: '#3a3f4d' }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   v.scene.add(floor);
-  const m = model(name, undefined, { height: 1 });
-  v.turntable.add(m.object);
-  v.camera.position.set(0, 0.75, 2.4);
+  const models = names.map((nm, i) => {
+    const m = model(nm, undefined, { height: 1 });
+    m.object.position.x = (i - (n - 1) / 2) * 0.9;
+    v.turntable.add(m.object);
+    return m;
+  });
+  v.camera.position.set(0, 0.75, 2.4 + 0.9 * (n - 1));
   v.camera.lookAt(0, 0.5, 0);
 
   // Every animation in turn, a few seconds each.
-  const clips = list[name]?.clips ?? [];
+  const clips = list[names[0]]?.clips ?? [];
   const label = stage.querySelector('.clip');
   label.hidden = !clips.length;
   let i = -1;
   const next = () => {
     if (!clips.length) return;
     i = (i + 1) % clips.length;
-    m.play(clips[i], { once: ['death', 'attack', 'hit'].includes(clips[i]) });
+    for (const m of models) m.play(clips[i], { once: ['death', 'attack', 'hit'].includes(clips[i]) });
     label.textContent = clips[i];
   };
   next();
