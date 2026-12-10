@@ -36,7 +36,7 @@ It has to be an **awesome** game: beautiful models (Meshy), beautiful lighting, 
 - Answer in **at most one short sentence, in the makers' language** (they speak and listen in it).
 - The game must always keep working. If you break something, fix it in the same turn.
 - Commit after every wish with git:
-  `git add -A src public workshop assets scripts *.html style.txt GAME.md CREDITS.md && git commit -m "<the wish in a few words>"`
+  `git add -A src public workshop assets scripts *.html style.txt GAME.md CREDITS.md package.json package-lock.json && git commit -m "<the wish in a few words>"`
   (always with those paths, never a bare `git add -A` or `git commit -a`; choice-sheet images live in `public/choices/`).
 - "Back", "undo", "remove that again" (in their language) = `git revert --no-edit HEAD`
   (or more steps if that is asked for).
@@ -84,7 +84,8 @@ For taste choices that don't become a model (colour scheme, sky, effect, music s
 Same rhythm: "Pick one!", stop.
 
 ## Techniques
-- Three.js (`import * as THREE from 'three'`), Vite, plain JavaScript. No frameworks on top.
+- Three.js (`import * as THREE from 'three'`), Vite, plain JavaScript. No frameworks on top
+  (no other engine, no React); for libraries see "Libraries on demand" below.
 - `src/main.js` is the start. Give every part (world, player, enemies, ...) its own file in `src/`.
 - Every number worth tweaking (balance, speed, timing, quality) goes in `src/config.js`.
 - Start from `createBase()` in `src/base.js` (renderer, sun with soft shadows, sky, tone mapping,
@@ -105,6 +106,33 @@ Same rhythm: "Pick one!", stop.
   end up in the game code or in git.
 - Keep it friendly and suitable for a child.
 - Note costs and sources of paid calls and outside material in `CREDITS.md`.
+
+## Libraries on demand
+The game starts with Three.js only. When a wish needs one of the things below, don't write it yourself: add the
+library for that need (`npm install --save-exact <package>`), and only that one. Never add a library "for later",
+never a second one for the same need, and don't move working game code onto a library unless a wish needs it.
+
+| Need | Package | Notes |
+|---|---|---|
+| Collisions, falling, stacking, walking on slopes, driving | `@dimforge/rapier3d-compat` | `await RAPIER.init()` first; step it at a fixed rate. Walking: `KinematicCharacterController`. Cars: `DynamicRayCastVehicleController` (three.js example `physics_rapier_vehicle_controller`) |
+| Fast ray hits against a big track or terrain | `three-mesh-bvh` | |
+| Many sound files, music with fades and loops | `howler` | A few beeps stay Web Audio |
+| Smooth moves of menus, camera, objects | `gsap` | |
+| Glow, blur, speed feel on the whole picture | `postprocessing` | |
+| Orbiting or zooming camera with smooth moves | `camera-controls` | A chase camera stays hand-written |
+| Sharp text inside the 3D world | `troika-three-text` | |
+
+Smaller, but the best in their niche; use them when the hand-written version falls short:
+`nipplejs` (touch joystick), `three.quarks` (lots of sparks, smoke, splashes), `recast-navigation` (enemies finding a route).
+
+- Driving feel: Rapier's vehicle gives suspension, bumps, jumps and crashes; drifting is tuning front and rear grip.
+  Kart-style drift with a boost on release is hand-written rules on top; its numbers go in `src/config.js`.
+- Smart enemies (chasing, fleeing, taking turns) have no proven library: write them yourself.
+- Don't use `cannon-es`, `ammo.js`, `yuka` or `three-mesh-ui`: no releases for years.
+- Something else? Only a package with millions of downloads a week or thousands of GitHub stars, and a release
+  in the last year; otherwise write it yourself.
+
+(List checked against npm and GitHub in December 2026.)
 
 ## Where this setup comes from
 This project was made from the template in the `voice-controlled-game-dev` skill (`<skill folder>/template/`).
